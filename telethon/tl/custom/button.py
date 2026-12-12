@@ -20,14 +20,15 @@ class Button:
     instances instead making them yourself (i.e. don't do ``Button(...)``
     but instead use methods line `Button.inline(...) <inline>` etc.
 
-    You can use `inline`, `switch_inline`, `url`, `auth`, `buy` and `game`
-    together to create inline buttons (under the message).
+    You can use `inline`, `switch_inline`, `url`, `auth`, `copy`,
+    `user_profile`, `web_view`, `buy` and `game` together to create
+    inline buttons (under the message).
 
-    You can use `text`, `request_location`, `request_phone` and `request_poll`
-    together to create a reply markup (replaces the user keyboard).
-    You can also configure the aspect of the reply with these.
-    The latest message with a reply markup will be the one shown to the user
-    (messages contain the buttons, not the chat itself).
+    You can use `text`, `request_location`, `request_peer`, `request_phone`,
+    `request_poll` and `simple_web_view` together to create a reply markup
+    (replaces the user keyboard). You can also configure the aspect of the
+    reply with these. The latest message with a reply markup will be the one
+    shown to the user (messages contain the buttons, not the chat itself).
 
     You **cannot** mix the two type of buttons together,
     and it will error if you try to do so.
@@ -89,7 +90,7 @@ class Button:
         return types.KeyboardInlineButton(text, types.InlineButtonTypeCallback(data), style=Button._get_style(style, icon))
 
     @staticmethod
-    def switch_inline(text, query='', same_peer=False, style=None, icon=None):
+    def switch_inline(text, query='', same_peer=False, style=None, icon=None, *, peer_types=None):
         """
         Creates a new inline button to switch to inline query.
 
@@ -104,7 +105,11 @@ class Button:
         input field will be filled with the username of your bot followed
         by the query text, ready to make inline queries.
         """
-        return types.KeyboardInlineButton(text, types.InlineButtonTypeSwitchInline(query, same_peer), style=Button._get_style(style, icon))
+        return types.KeyboardInlineButton(
+            text,
+            types.InlineButtonTypeSwitchInline(query, same_peer, peer_types=peer_types),
+            style=Button._get_style(style, icon)
+        )
 
     @staticmethod
     def url(text, url=None, style=None, icon=None):
@@ -170,6 +175,43 @@ class Button:
             ),
             style=Button._get_style(style, icon)
         )
+
+    @staticmethod
+    def copy(text, copy_text=None, style=None, icon=None):
+        """
+        Creates a new inline button that copies the specified text to the
+        user's clipboard on click.
+
+        If no `copy_text` is given, the `text` will be copied instead.
+        """
+        return types.KeyboardInlineButton(text, types.InlineButtonTypeCopy(copy_text or text), style=Button._get_style(style, icon))
+
+    @staticmethod
+    def user_profile(text, user, style=None, icon=None):
+        """
+        Creates a new inline button to open the profile of the specified user.
+
+        Args:
+            user (`hints.EntityLike` | `int`):
+                The user whose profile should be opened. You may pass either
+                an input entity or a numeric user ID.
+        """
+        if isinstance(user, int):
+            button_type = types.InlineButtonTypeUserProfile(user)
+        else:
+            button_type = types.InputInlineButtonTypeUserProfile(utils.get_input_user(user))
+
+        return types.KeyboardInlineButton(text, button_type, style=Button._get_style(style, icon))
+
+    @staticmethod
+    def web_view(text, url=None, style=None, icon=None):
+        """
+        Creates a new inline button to open a bot Mini App (WebView) at the
+        given URL.
+
+        If no `url` is given, the `text` will be used as said URL instead.
+        """
+        return types.KeyboardInlineButton(text, types.InlineButtonTypeWebView(url or text), style=Button._get_style(style, icon))
 
     @classmethod
     def text(cls, text, *, resize=None, single_use=None, selective=None,
@@ -242,6 +284,37 @@ class Button:
         )
 
     @classmethod
+    def request_peer(cls, text, peer_type, button_id, max_quantity=1, style=None, icon=None, *,
+                     name_requested=None, username_requested=None, photo_requested=None,
+                     resize=None, single_use=None, selective=None, persistent=None, placeholder=None):
+        """
+        Creates a new keyboard button to request the user to select and share
+        one or more peers (users, chats or channels).
+
+        ``resize``, ``single_use``, ``selective``, ``persistent`` and ``placeholder``
+        are documented in `text`.
+        """
+        return cls(
+            types.KeyboardButton(
+                text,
+                types.InputButtonTypeRequestPeer(
+                    button_id=button_id,
+                    peer_type=peer_type,
+                    max_quantity=max_quantity,
+                    name_requested=name_requested,
+                    username_requested=username_requested,
+                    photo_requested=photo_requested,
+                ),
+                style=cls._get_style(style, icon)
+            ),
+            resize=resize,
+            single_use=single_use,
+            selective=selective,
+            persistent=persistent,
+            placeholder=placeholder
+        )
+
+    @classmethod
     def request_phone(cls, text, style=None, icon=None, *, resize=None, single_use=None,
                       selective=None, persistent=None, placeholder=None):
         """
@@ -285,6 +358,27 @@ class Button:
         """
         return cls(
             types.KeyboardButton(text, types.ButtonTypeRequestPoll(force_quiz), style=cls._get_style(style, icon)),
+            resize=resize,
+            single_use=single_use,
+            selective=selective,
+            persistent=persistent,
+            placeholder=placeholder
+        )
+
+    @classmethod
+    def simple_web_view(cls, text, url=None, style=None, icon=None, *, resize=None, single_use=None,
+                        selective=None, persistent=None, placeholder=None):
+        """
+        Creates a new keyboard button to open a bot Mini App (WebView) at the
+        given URL.
+
+        If no `url` is given, the `text` will be used as said URL instead.
+
+        ``resize``, ``single_use``, ``selective``, ``persistent`` and ``placeholder``
+        are documented in `text`.
+        """
+        return cls(
+            types.KeyboardButton(text, types.ButtonTypeSimpleWebView(url or text), style=cls._get_style(style, icon)),
             resize=resize,
             single_use=single_use,
             selective=selective,
