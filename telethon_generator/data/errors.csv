@@ -28,13 +28,13 @@ AUTH_TOKEN_INVALID2,400,An invalid authorization token was provided
 AUTH_TOKEN_INVALIDX,400,The specified auth token is invalid
 AUTOARCHIVE_NOT_AVAILABLE,400,You cannot use this feature yet
 BANK_CARD_NUMBER_INVALID,400,Incorrect credit card number
-BANNED_RIGHTS_INVALID,400,"You cannot use that set of permissions in this request, i.e. restricting view_messages as a default"
+BANNED_RIGHTS_INVALID,400 406,"You cannot use that set of permissions in this request, i.e. restricting view_messages as a default"
 BASE_PORT_LOC_INVALID,400,Base port location invalid
 BOTS_TOO_MUCH,400,There are too many bots in this chat/channel
 BOT_CHANNELS_NA,400,Bots can't edit admin privileges
 BOT_COMMAND_DESCRIPTION_INVALID,400,"The command description was empty, too long or had invalid characters used"
 BOT_COMMAND_INVALID,400,The specified command is invalid
-BOT_COMMANDS_TOO_MUCH,400,"The provided commands are too many"
+BOT_COMMANDS_TOO_MUCH,400,The provided commands are too many
 BOT_DOMAIN_INVALID,400,The domain used for the auth button does not match the one configured in @BotFather
 BOT_GAMES_DISABLED,400,Bot games cannot be used in this type of chat
 BOT_GROUPS_BLOCKED,400,This bot can't be added to groups
@@ -59,7 +59,7 @@ BUTTON_URL_INVALID,400,Button URL invalid
 BUTTON_USER_PRIVACY_RESTRICTED,400,The privacy setting of the user specified in a [inputKeyboardButtonUserProfile](/constructor/inputKeyboardButtonUserProfile) button do not allow creating such a button
 CALL_ALREADY_ACCEPTED,400,The call was already accepted
 CALL_ALREADY_DECLINED,400,The call was already declined
-CALL_OCCUPY_FAILED,500,The call failed because the user is already making another call
+CALL_OCCUPY_FAILED,400 500,The call failed because the user is already making another call
 CALL_PEER_INVALID,400,The provided call peer object is invalid
 CALL_PROTOCOL_FLAGS_INVALID,400,Call protocol flags invalid
 CDN_METHOD_INVALID,400,This method cannot be invoked on a CDN server. Refer to https://core.telegram.org/cdn#schema for available methods
@@ -88,7 +88,7 @@ CHAT_GUEST_SEND_FORBIDDEN,403,"You join the discussion group before commenting, 
 CHAT_ID_EMPTY,400,The provided chat ID is empty
 CHAT_ID_GENERATE_FAILED,500,Failure while generating the chat ID
 CHAT_ID_INVALID,400,"Invalid object ID for a chat. Make sure to pass the right types, for instance making sure that the request is designed for chats (not channels/megagroups) or otherwise look for a different one more suited\nAn example working with a megagroup and AddChatUserRequest, it will fail because megagroups are channels. Use InviteToChannelRequest instead"
-CHAT_INVALID,400,The chat is invalid for this request
+CHAT_INVALID,400 500,The chat is invalid for this request
 CHAT_INVITE_PERMANENT,400,You can't set an expiration date on permanent invite links
 CHAT_LINK_EXISTS,400,The chat is linked to a channel and cannot be used in that request
 CHAT_NOT_MODIFIED,400,"The chat or channel wasn't modified (title, invites, username, admins, etc. are the same)"
@@ -102,7 +102,7 @@ CHAT_SEND_POLL_FORBIDDEN,403,You can't send polls in this chat
 CHAT_SEND_STICKERS_FORBIDDEN,403,You can't send stickers in this chat
 CHAT_TITLE_EMPTY,400,No chat title provided
 CHAT_TOO_BIG,400,"This method is not available for groups with more than `chat_read_mark_size_threshold` members, [see client configuration](https://core.telegram.org/api/config#client-configuration)"
-CHAT_WRITE_FORBIDDEN,403,You can't write in this chat
+CHAT_WRITE_FORBIDDEN,400 403,You can't write in this chat
 CHP_CALL_FAIL,500,The statistics cannot be retrieved at this time
 CODE_EMPTY,400,The provided code is empty
 CODE_HASH_INVALID,400,Code hash invalid
@@ -198,7 +198,7 @@ GRAPH_OUTDATED_RELOAD,400,"Data can't be used for the channel statistics, graphs
 GROUPCALL_ADD_PARTICIPANTS_FAILED,500,
 GROUPCALL_ALREADY_DISCARDED,400,The group call was already discarded
 GROUPCALL_ALREADY_STARTED,403,"The groupcall has already started, you can join directly using [phone.joinGroupCall](https://core.telegram.org/method/phone.joinGroupCall)"
-GROUPCALL_FORBIDDEN,403,The group call has already ended
+GROUPCALL_FORBIDDEN,400 403,The group call has already ended
 GROUPCALL_INVALID,400,The specified group call is invalid
 GROUPCALL_JOIN_MISSING,400,You haven't joined this group call
 GROUPCALL_NOT_MODIFIED,400,Group call settings weren't modified
@@ -265,12 +265,12 @@ MESSAGE_ID_INVALID,400,The specified message ID is invalid or you can't do that 
 MESSAGE_NOT_MODIFIED,400,Content of the message was not modified
 MESSAGE_POLL_CLOSED,400,The poll was closed and can no longer be voted on
 MESSAGE_TOO_LONG,400,Message was too long
-METHOD_INVALID,400,The API method is invalid and cannot be used
+METHOD_INVALID,400 404,The API method is invalid and cannot be used
 MIN_DATE_INVALID,400,The specified minimum date is invalid
 MSGID_DECREASE_RETRY,500,The request should be retried with a lower message ID
 MSG_ID_INVALID,400,The message ID used in the peer was invalid
 MSG_TOO_OLD,400,"[`chat_read_mark_expire_period` seconds](https://core.telegram.org/api/config#chat-read-mark-expire-period) have passed since the message was sent, read receipts were deleted"
-MSG_WAIT_FAILED,400,A waiting call returned an error
+MSG_WAIT_FAILED,400 500,A waiting call returned an error
 MT_SEND_QUEUE_TOO_LONG,500,
 MULTI_MEDIA_TOO_LONG,400,Too many media files were included in the same album
 NEED_CHAT_INVALID,500,The provided chat is invalid
@@ -303,7 +303,7 @@ PASSWORD_TOO_FRESH_X,400,The password was added too recently and {seconds} secon
 PAYMENT_PROVIDER_INVALID,400,The payment provider was not recognised or its token was invalid
 PEER_FLOOD,400,"The account is limited (spam-reported) and cannot message non-contacts; account-wide with no defined duration, so retrying will not help. Check @SpamBot"
 PEER_HISTORY_EMPTY,400,
-PEER_ID_INVALID,400,"An invalid Peer was used. Make sure to pass the right peer type and that the value is valid (for instance, bots cannot start conversations)"
+PEER_ID_INVALID,400 403 404 406,"An invalid Peer was used. Make sure to pass the right peer type and that the value is valid (for instance, bots cannot start conversations)"
 PEER_ID_NOT_SUPPORTED,400,The provided peer ID is not supported
 PERSISTENT_TIMESTAMP_EMPTY,400,Persistent timestamp empty
 PERSISTENT_TIMESTAMP_INVALID,400,Persistent timestamp invalid
@@ -344,7 +344,7 @@ POLL_QUESTION_INVALID,400,The poll question was either empty or too long
 POLL_UNSUPPORTED,400,This layer does not support polls in the issued method
 POLL_VOTE_REQUIRED,403,Cast a vote in the poll before calling this method
 POSTPONED_TIMEOUT,500,The postponed call has timed out
-PREMIUM_ACCOUNT_REQUIRED,403,A premium account is required to execute this action
+PREMIUM_ACCOUNT_REQUIRED,400 403,A premium account is required to execute this action
 PREMIUM_CURRENTLY_UNAVAILABLE,406,
 PREVIOUS_CHAT_IMPORT_ACTIVE_WAIT_XMIN,406,"Similar to a flood wait, must wait {minutes} minutes"
 PRIVACY_KEY_INVALID,400,The privacy key is invalid
@@ -361,7 +361,7 @@ QUIZ_CORRECT_ANSWERS_EMPTY,400,A quiz must specify one correct answer
 QUIZ_CORRECT_ANSWERS_TOO_MUCH,400,There can only be one correct answer
 QUIZ_CORRECT_ANSWER_INVALID,400,The correct answer is not an existing answer
 QUIZ_MULTIPLE_INVALID,400,A poll cannot be both multiple choice and quiz
-RANDOM_ID_DUPLICATE,500,You provided a random ID that was already used
+RANDOM_ID_DUPLICATE,400 500,You provided a random ID that was already used
 RANDOM_ID_EMPTY,400,Random ID empty
 RANDOM_ID_INVALID,400,A provided random ID is invalid
 RANDOM_LENGTH_INVALID,400,Random length invalid
@@ -459,7 +459,7 @@ TITLE_INVALID,400,The specified stickerpack title is invalid
 TMP_PASSWORD_DISABLED,400,The temporary password is disabled
 TMP_PASSWORD_INVALID,400,Password auth needs to be regenerated
 TOKEN_INVALID,400,The provided token is invalid
-TOPIC_DELETED,400,The topic was deleted
+TOPIC_DELETED,400 406,The topic was deleted
 TO_LANG_INVALID,400,The specified destination language is invalid
 TTL_DAYS_INVALID,400,The provided TTL is invalid
 TTL_MEDIA_INVALID,400,The provided media cannot be used with a TTL
@@ -486,7 +486,7 @@ USERS_TOO_MUCH,400,"The maximum number of users has been exceeded (to create a c
 USER_ADMIN_INVALID,400,Either you're not an admin or you tried to ban an admin that you didn't promote
 USER_ALREADY_INVITED,400,You have already invited this user
 USER_ALREADY_PARTICIPANT,400,The authenticated user is already a participant of the chat
-USER_BANNED_IN_CHANNEL,400,You're banned from sending messages in supergroups/channels
+USER_BANNED_IN_CHANNEL,400 403,You're banned from sending messages in supergroups/channels
 USER_BLOCKED,400,User blocked
 USER_BOT,400,Bots can only be admins in channels.
 USER_BOT_INVALID,400 403,This method can only be called by a bot
@@ -503,14 +503,14 @@ USER_IS_BOT,400,Bots can't send messages to other bots
 USER_KICKED,400,This user was kicked from this supergroup/channel
 USER_MIGRATE_X,303,The user whose identity is being used to execute queries is associated with DC {new_dc}
 USER_NOT_MUTUAL_CONTACT,400 403,The provided user is not a mutual contact
-USER_NOT_PARTICIPANT,400,The target user is not a member of the specified megagroup or channel
+USER_NOT_PARTICIPANT,400 403,The target user is not a member of the specified megagroup or channel
 USER_PRIVACY_RESTRICTED,403,The user's privacy settings do not allow you to do this
 USER_RESTRICTED,403 406,"You're spamreported, you can't create channels or chats."
 USER_VOLUME_INVALID,400,The specified user volume is invalid
 VIDEO_CONTENT_TYPE_INVALID,400,The video content type is not supported with the given parameters (i.e. supports_streaming)
 VIDEO_FILE_INVALID,400,The given video cannot be used
 VIDEO_TITLE_EMPTY,400,The specified video title is empty
-VOICE_MESSAGES_FORBIDDEN,400,This user's privacy settings forbid you from sending voice messages
+VOICE_MESSAGES_FORBIDDEN,400 403,This user's privacy settings forbid you from sending voice messages
 WALLPAPER_FILE_INVALID,400,The given file cannot be used as a wallpaper
 WALLPAPER_INVALID,400,The input wallpaper was not valid
 WALLPAPER_MIME_INVALID,400,The specified wallpaper MIME type is invalid
@@ -532,3 +532,295 @@ CHAT_SEND_VOICES_FORBIDDEN,403,You cannot send voices results in this chat
 CHAT_SEND_PHOTOS_FORBIDDEN,403,You cannot send photos results in this chat
 CHAT_SEND_VIDEOS_FORBIDDEN,403,You cannot send videos results in this Chat
 CHAT_SEND_PLAIN_FORBIDDEN,403,You cannot send plain results in this chat
+ACCESS_DENIED,403,"The account was deactivated, or is a bot/service account"
+ADDRESS_INVALID,400 420,The specified geopoint address is invalid
+ADMIN_RIGHTS_EMPTY,400,The chatAdminRights constructor passed in keyboardButtonRequestPeer.peer_type.user_admin_rights has no rights set (i.e. flags is 0)
+AD_EXPIRED,400,The ad has expired (too old or not found)
+AICOMPOSE_FLOOD_PREMIUM,400,"You've reached the daily limit of AI text transformations, upgrade to Telegram Premium to get 50x times more AI text transformations per day!"
+AICOMPOSE_TIMEOUT,500,A timeout occurred while composing the message
+AICOMPOSE_TONE_INVALID,400,The specified tone is invalid
+AICOMPOSE_TONE_TITLE_INVALID,400,The specified tone title is invalid
+AI_COMPOSE_TASK_MISSING,400,"No AI task was specified. The caller must provide at least one of: proofread, translate (with a target language), tone, or emojify"
+ALLOW_PAYMENT_REQUIRED,406,"This peer only accepts paid messages: this error is only emitted for older layers without paid messages support, so the client must be updated in order to use paid messages"
+ALLOW_PAYMENT_REQUIRED_X,403,"This peer charges {stars} Telegram Stars per message, but the allow_paid_stars was not set or its value is smaller than {stars}"
+API_GIFT_RESTRICTED_UPDATE_APP,406,Please update the app to access the gift API
+AUTH_KEY_UNSYNCHRONIZED,500,"Internal error, please repeat the method call"
+AUTH_RESTART_X,500,"Internal error (debug info {debug_info}), please repeat the method call"
+BALANCE_TOO_LOW,400,The transaction cannot be completed because the current Telegram Stars balance is too low
+BIRTHDAY_ALREADY,400,The target user already has a birthday set
+BIRTHDAY_INVALID,400,"An invalid age was specified, must be between 0 and 150 years"
+BOOSTS_EMPTY,400,No boost slots were specified
+BOOSTS_REQUIRED,400,The specified channel must first be boosted by its users in order to perform this action
+BOOST_NOT_MODIFIED,400,You're already boosting the specified channel
+BOOST_PEER_INVALID,400,The specified boost_peer is invalid
+BOT_ACCESS_FORBIDDEN,403,"The specified method can be used over a business connection for some operations, but the specified query attempted an operation that is not allowed over a business connection"
+BOT_ALREADY_DISABLED,400,The connected business bot was already disabled for the specified peer
+BOT_APP_BOT_INVALID,400,The bot_id passed in the inputBotAppShortName constructor is invalid
+BOT_APP_INVALID,400,The specified bot app is invalid
+BOT_APP_SHORTNAME_INVALID,400,The specified bot app short name is invalid
+BOT_BUSINESS_MISSING,400,The specified bot is not a business bot (the user.bot_business flag is not set)
+BOT_CREATE_LIMIT_EXCEEDED,400,"The current user already owns the maximum allowed number of owned bots, as specified by bots_create_limit_default and bots_create_limit_premium; if the current user doesn't have Telegram Premium, upgrading to Premium will allow them to create more bots"
+BOT_FALLBACK_UNSUPPORTED,400,The fallback flag can't be set for bots
+BOT_FORUM_CREATE_FORBIDDEN,403,"Since the bot's user.bot_forum_can_manage_topics flag is not set, the user cannot create or modify bot forum topics"
+BOT_GUARD_NOT_SUPPORTED,403,"This bot is not designated as a ""join guard"" bot. This method is only available to bots that mediate user joins to chats"
+BOT_ID_INVALID,400,The specified bot ID is invalid
+BOT_INVOICE_INVALID,400,The specified invoice is invalid
+BOT_NOT_CONNECTED_YET,400,No business bot is connected to the currently logged in user
+BOT_VERIFIER_FORBIDDEN,403,This bot cannot assign verification icons
+BOT_WEBVIEW_DISABLED,400,A webview cannot be opened in the specified conditions: emitted for example if from_bot_menu or url are set and peer is not the chat with the bot
+BUSINESS_ADDRESS_ACTIVE,406,"The user is currently advertising a Business Location, the location may only be changed (or removed) using account.updateBusinessLocation"
+BUSINESS_CONNECTION_INVALID,400,The connection_id passed to the wrapping invokeWithBusinessConnection call is invalid
+BUSINESS_CONNECTION_NOT_ALLOWED,400,"This method was invoked over a business connection using invokeWithBusinessConnection, but either (1) we're a user, and users cannot invoke methods over a business connection; (2) we're a bot, but business mode was disabled in @botfather or (3); we're a bot, but this method cannot be invoked over a business connection"
+BUSINESS_PEER_INVALID,400,Messages can't be set to the specified peer through the current business connection
+BUSINESS_PEER_USAGE_MISSING,400,You cannot send a message to a user through a business connection if the user hasn't recently contacted us
+BUSINESS_RECIPIENTS_EMPTY,400,"You didn't set any flag in inputBusinessBotRecipients, thus the bot cannot work with any peer"
+BUSINESS_WORK_HOURS_EMPTY,400,No work hours were specified
+BUSINESS_WORK_HOURS_PERIOD_INVALID,400,"The specified work hours are invalid, see here for the exact requirements"
+BUTTON_COPY_TEXT_INVALID,400,The specified keyboardButtonCopy.copy_text is invalid
+BUTTON_ID_INVALID,400,The specified button ID is invalid
+BUTTON_INVALID,400,The specified button is invalid
+BUTTON_POS_INVALID,400,"The position of one of the keyboard buttons is invalid (i.e. a Game or Pay button not in the first position, and so on...)"
+BUTTON_USER_INVALID,400,The user_id passed to inputKeyboardButtonUserProfile is invalid!
+CALL_NOT_ACTIVE,400,The specified call is not active
+CALL_PROTOCOL_COMPAT_LAYER_INVALID,406,"The other side of the call does not support any of the VoIP protocols supported by the local client, as specified by the protocol.layer and protocol.library_versions fields"
+CALL_PROTOCOL_LAYER_INVALID,400,The specified protocol layer version range is invalid
+CHANNEL_MONOFORUM_UNSUPPORTED,400,Monoforums do not support this feature
+CHARGE_ALREADY_REFUNDED,400,The transaction was already refunded
+CHARGE_ID_EMPTY,400,The specified charge_id is empty
+CHARGE_ID_INVALID,400,The specified charge_id is invalid
+CHATLINKS_TOO_MUCH,400,"Too many business chat links were created, please delete some older links"
+CHATLINK_SLUG_EMPTY,400,The specified slug is empty
+CHATLINK_SLUG_EXPIRED,400,The specified business chat link has expired
+CHATLISTS_TOO_MUCH,400,"You have created too many folder links, hitting the chatlist_invites_limit_default/chatlist_invites_limit_premium limits"
+CHATLIST_EXCLUDE_INVALID,400,The specified exclude_peers are invalid
+CHAT_ACTION_FORBIDDEN,403,You cannot execute this action
+CHAT_MEMBER_ADD_FAILED,400,Could not add participants
+CHAT_PUBLIC_REQUIRED,400,You can only enable join requests in public groups
+CHAT_SEND_AUDIOS_FORBIDDEN,403,You can't send audio messages in this chat
+CHAT_SEND_DOCS_FORBIDDEN,403,You can't send documents in this chat
+CHAT_SEND_ROUNDVIDEOS_FORBIDDEN,403,You can't send round videos to this chat
+CHAT_SEND_WEBPAGE_FORBIDDEN,403,You can't send webpage previews to this chat
+CHAT_TYPE_INVALID,403,The specified user type is invalid
+COLLECTIBLE_INVALID,400,The specified collectible is invalid
+COLLECTIBLE_NOT_FOUND,400,The specified collectible could not be found
+COLLECTION_ID_INVALID,400,The specified collection ID is invalid
+COLOR_INVALID,400,The specified color palette ID was invalid
+CONNECTION_ID_INVALID,400,The specified connection ID is invalid
+CONTACT_MISSING,400,The specified user is not a contact
+CREDENTIAL_INVALID,400,The specified credential is invalid
+CUSTOM_REACTIONS_TOO_MANY,400,Too many custom reactions were specified
+DATA_HASH_SIZE_INVALID,400,The size of the specified secureValueErrorData.data_hash is invalid
+EDIT_MESSAGE_TEMP_RESTRICTED,406,Message editing is temporarily forbidden for this user due to regulatory restrictions
+EFFECT_CHAT_INVALID,400,"Message effects can only be used in private 1-on-1 chats, but the caller tried to send a message with an effect to a group or channel"
+EFFECT_ID_INVALID,400,The specified effect ID is invalid
+EMAIL_INSTALL_MISSING,400,"Attempting to send a code to the recovery email, but no email is configured"
+EMAIL_NOT_ALLOWED,400,The specified email cannot be used to complete the operation
+EMAIL_NOT_SETUP,400,"In order to change the login email with emailVerifyPurposeLoginChange, an existing login email must already be set using emailVerifyPurposeLoginSetup"
+EMOJI_MARKUP_INVALID,400,The specified video_emoji_markup was invalid
+ENTITY_DATE_FORMAT_INVALID,400,One of the passed messageEntityFormattedDate objects has an invalid format (i.e. an invalid combination of the format flags)
+ENTITY_DATE_INVALID,400,One of the passed messageEntityFormattedDate objects has an invalid date: the allowed value ranges from 0 to the current date plus 1098 days (time()+1098*86400)
+ENTITY_DATE_TOO_LONG,400,"The maximum text span that can be covered by a date entity is 31 UTF-16 code units if any of the date formatting flags is set, or 127 UTF-16 code units without"
+EXPIRES_AT_INVALID,400,The specified expires_at timestamp is invalid
+EXTENDED_MEDIA_AMOUNT_INVALID,400,The specified stars_amount of the passed inputMediaPaidMedia is invalid
+EXTENDED_MEDIA_EMPTY,400,The specified extended media is empty
+EXTENDED_MEDIA_INVALID,400,The specified paid media is invalid
+EXTENDED_MEDIA_PEER_INVALID,400,Paid media is not allowed for the target peer
+FILE_PART_TOO_SMALL,400,"The size of the uploaded file part is too small, please see the documentation for the allowed sizes"
+FILE_REFERENCE_X_EMPTY,400,The file reference of the media file at offset {index} in the multi_media array is invalid
+FILE_REFERENCE_X_EXPIRED,400,"The file reference of the media file at index {index} in the passed media array expired, it must be refreshed"
+FILE_REFERENCE_X_INVALID,400,The file reference of the media file at index {index} in the passed media array is invalid
+FILE_TOKEN_INVALID,400,"The master DC did not accept the file_token (e.g., the token has expired). Continue downloading the file from the master DC using upload.getFile"
+FORM_EXPIRED,400,"The form was generated more than 10 minutes ago and has expired, please re-generate it using payments.getPaymentForm and pass the new form_id"
+FORM_ID_EMPTY,400,The specified form ID is empty
+FORM_SUBMIT_DUPLICATE,400,The same payment form was already submitted
+FORM_UNSUPPORTED,400,Please update your client
+FORUM_ENABLED,400,"You can't execute the specified action because the group is a forum, disable forum functionality to continue"
+GENERAL_MODIFY_ICON_FORBIDDEN,400,"You can't modify the icon of the ""General"" topic"
+GIFT_MONTHS_INVALID,400,The value passed in invoice.inputInvoicePremiumGiftStars.months is invalid
+GIFT_SLUG_EXPIRED,400,The specified gift slug has expired
+GIFT_SLUG_INVALID,400,The specified slug is invalid
+GIFT_STARS_INVALID,400,The specified amount of stars is invalid
+GROUPCALL_CHANGE_FORBIDDEN,403,You cannot change this group call setting
+HASHTAG_INVALID,400,The specified hashtag is invalid
+HASH_SIZE_INVALID,400,The size of the specified secureValueError.hash is invalid
+ID_EXPIRED,400,The passed prepared inline message ID has expired
+ID_INVALID,400,The passed ID is invalid
+IMPORT_FORMAT_DATE_INVALID,400,The date specified in the import file is invalid
+IMPORT_TOKEN_INVALID,400,The specified token is invalid
+INPUT_CHATLIST_INVALID,400,The specified folder is invalid
+INPUT_FILE_INVALID,400,The specified InputFile is invalid
+INPUT_PEERS_EMPTY,400,The specified peer array is empty
+INPUT_PURPOSE_INVALID,400,The specified payment purpose is invalid
+INPUT_STARS_AMOUNT_INVALID,400,"The specified offer amount in stars is invalid, see here for the allowed range"
+INPUT_STARS_NANOS_INVALID,400,"The specified offer amount in nanotons is invalid, see here for the allowed range"
+INPUT_TEXT_TOO_LONG,400,The specified text is too long
+INVITES_TOO_MUCH,400,The maximum number of per-folder invites specified by the chatlist_invites_limit_default/chatlist_invites_limit_premium client configuration parameters was reached
+INVITE_SLUG_EMPTY,400,The specified invite slug is empty
+INVITE_SLUG_EXPIRED,400,The specified chat folder link has expired
+INVITE_SLUG_INVALID,400,The specified invitation slug is invalid
+INVOICE_INVALID,400,The specified invoice is invalid
+LANGUAGE_INVALID,400,The specified lang_code is invalid
+LIMIT_PER_POST_INVALID,400,The specified reactions_limit value is invalid
+MANAGER_INVALID,400,The specified manager bot is invalid
+MANAGER_PERMISSION_MISSING,400,The specified manager bot does not have the user.bot_can_manage_bots flag set
+MEDIA_ALREADY_PAID,400,You already paid for the specified media
+MEDIA_FILE_INVALID,400,The specified media file is invalid
+MEDIA_TYPE_INVALID,400,The specified media type cannot be used in stories
+MEDIA_VIDEO_STORY_MISSING,400,A non-story video cannot be repubblished as a story (emitted when trying to resend a non-story video as a story using inputDocument)
+MEGAGROUP_GEO_REQUIRED,400,This method can only be invoked on a geogroup
+MESSAGE_NOT_READ_YET,400,The specified message wasn't read yet
+MESSAGE_REQUIRED,400,A non-empty list of IDs must be passed to id
+MESSAGE_TOO_OLD,400,"The message is too old, the requested information is not available"
+MONTH_INVALID,400,The number of months specified in inputInvoicePremiumGiftStars.months is invalid
+MSG_VOICE_MISSING,400,The specified message is not a voice message
+MSG_VOICE_TOO_LONG,400,The specified voice message is too long to be transcribed
+NAME_INVALID,400,The specified bot name is invalid
+NEED_ACTION_MISSING,400,The caller didn't specify a valid action (either save or suggest) for the contact profile photo upload
+NOGENERAL_HIDE_FORBIDDEN,400,"Only the ""General"" topic with id=1 can be hidden"
+NOT_ELIGIBLE,400 403,The current user is not eligible to join the Peer-to-Peer Login Program
+NOT_JOINED,400,The current user hasn't joined the Peer-to-Peer Login Program
+NO_PAYMENT_NEEDED,400,The upgrade/transfer of the specified gift was already paid for or is free
+OAUTH_REQUEST_INVALID,500,The specified OAuth request is invalid
+ORDER_INVALID,400,The specified username order is invalid
+PACK_TYPE_INVALID,400,The masks and emojis flags are mutually exclusive
+PARENT_PEER_INVALID,400,The specified parent_peer is invalid
+PASSKEY_ORIGIN_MISMATCH,400,Third-party clients currently don't support passkeys even when changing the origin
+PAYMENT_CREDENTIALS_INVALID,400,The specified payment credentials are invalid
+PAYMENT_REQUIRED,400,"Payment is required for this action, see here for more info"
+PAYMENT_UNSUPPORTED,406,A detailed description of the error will be received separately as described here
+PEERS_LIST_EMPTY,400,The specified list of peers is empty
+PEER_TYPES_INVALID,400,The passed keyboardButtonSwitchInline.peer_types field is invalid
+PINNED_TOO_MUCH,400,"There are too many pinned topics, unpin some first"
+PINNED_TOPIC_NOT_MODIFIED,400,The specified topic is already pinned
+POLL_COUNTRY_RESTRICTED,406,Users from the current user's country cannot vote in this country-restricted poll
+POLL_MEMBER_RESTRICTED,406,Only channel subscribers can vote in this poll
+PRECHECKOUT_FAILED,406,"Precheckout failed, a detailed and localized description for the error will be emitted via an updateServiceNotification as specified here"
+PREMIUM_PURPOSE_INVALID,400,The specified InputStorePaymentPurpose is invalid
+PREMIUM_SUB_ACTIVE_UNTIL_X,420,You already have a premium subscription active until unixtime {unixtime}
+PRICING_CHAT_INVALID,400,"The pricing for the subscription is invalid, the maximum price is specified in the stars_subscription_amount_max config key"
+PRIVACY_PREMIUM_REQUIRED,403 406,You need a Telegram Premium subscription to send a message to this user
+PUBLIC_BROADCAST_EXPECTED,400,"channel only accepts a channel, but a supergroup was passed"
+PUBLIC_KEY_INVALID,400,The specified e2e public key is invalid
+PURPOSE_INVALID,400,The specified payment purpose is invalid
+QUICK_REPLIES_BOT_NOT_ALLOWED,400,Quick replies cannot be used by bots
+QUICK_REPLIES_TOO_MUCH,400,"A maximum of appConfig.quick_replies_limit shortcuts may be created, the limit was reached"
+QUOTE_TEXT_INVALID,400,The specified reply_to.quote_text field is invalid
+RAISE_HAND_FORBIDDEN,400,You cannot raise your hand
+RANDOM_ID_EXPIRED,400,"The specified random_id was expired (most likely it didn't follow the required uint64_t random_id = (time() << 32) | ((uint64_t)random_uint32_t()) format, or the specified time is too far in the past)"
+REACTIONS_COUNT_INVALID,400,The specified number of reactions is invalid
+RECEIPT_EMPTY,400,The specified receipt is empty
+REPLY_MESSAGES_TOO_MUCH,400,"Each shortcut can contain a maximum of appConfig.quick_reply_messages_limit messages, the limit was reached"
+REPLY_MESSAGE_ID_INVALID,400,The specified reply-to message ID is invalid
+REPLY_TO_INVALID,400,The specified reply_to field is invalid
+REPLY_TO_MONOFORUM_PEER_INVALID,400,The specified inputReplyToMonoForum.monoforum_peer_id is invalid
+REPLY_TO_USER_INVALID,400,The replied-to user is invalid
+REQUEST_MSG_EXPIRED,400,The request specified in request_msg_id has already expired
+REQUEST_TOKEN_INVALID,400,The master DC did not accept the request_token from the CDN DC. Continue downloading the file from the master DC using upload.getFile
+RESELL_STARS_TOO_FEW,400,The offered price is too low
+RESELL_STARS_TOO_MUCH,400,The offered price is too high
+RINGTONE_INVALID,400,The specified ringtone is invalid
+RINGTONE_MIME_INVALID,400,The MIME type for the ringtone is invalid
+SAVED_ID_EMPTY,400,The passed inputSavedStarGiftChat.saved_id is empty
+SECURE_SECRET_REQUIRED,400,A secure secret is required
+SELF_DELETE_RESTRICTED,400,"Business bots can't delete messages just for the user, revoke must be set"
+SEND_MEDIA_INVALID,500,The specified media is invalid
+SEND_MESSAGE_GAME_INVALID,400,"An inputBotInlineMessageGame can only be contained in an inputBotInlineResultGame, not in an inputBotInlineResult/inputBotInlineResultPhoto/etc"
+SHORTCUT_INVALID,400,The specified shortcut is invalid
+SLOTS_EMPTY,400,The specified slot list is empty
+SLUG_INVALID,400,The specified invoice slug is invalid
+SMSJOB_ID_INVALID,400,The specified job ID is invalid
+SRP_A_INVALID,400,The specified inputCheckPasswordSRP.A value is invalid
+STARGIFT_ALREADY_CONVERTED,400,The specified star gift was already converted to Stars
+STARGIFT_ALREADY_REFUNDED,400,The specified star gift was already refunded
+STARGIFT_ALREADY_UPGRADED,400,The specified gift was already upgraded to a collectible gift
+STARGIFT_ATTRIBUTE_INVALID,400,One of the specified star gift attributes is invalid
+STARGIFT_EXPORT_IN_PROGRESS,406,"A gift export is in progress, a detailed and localized description for the error will be emitted via an updateServiceNotification as specified here"
+STARGIFT_INVALID,400,The passed gift is invalid
+STARGIFT_MESSAGE_INVALID,400,The specified inputInvoiceStarGift.message is invalid
+STARGIFT_NOT_FOUND,400,The specified gift was not found
+STARGIFT_NOT_OWNER,400,You're not the owner of the gift you trying to transfer
+STARGIFT_NOT_UNIQUE,400,You can't transfer a non-collectible gift
+STARGIFT_OBJECT_INVALID,400,The specified star gift object is invalid
+STARGIFT_OFFER_INVALID,400,The specified offer amount is invalid
+STARGIFT_OFFER_NOT_ALLOWED,400,You can't send a purchase offer for this gift
+STARGIFT_OWNER_INVALID,400,You cannot transfer or sell a gift owned by another user
+STARGIFT_PEER_INVALID,400,The specified inputSavedStarGiftChat.peer is invalid
+STARGIFT_RESELL_CURRENCY_NOT_ALLOWED,400,You can't buy the gift using the specified currency (i.e. trying to pay in Stars for TON gifts)
+STARGIFT_RESELL_TOO_EARLY_X,400,You will be able to resell this gift in {seconds} seconds
+STARGIFT_SLUG_INVALID,400,The specified gift slug is invalid
+STARGIFT_TRANSFER_TOO_EARLY_X,400,"You cannot transfer this gift yet, wait {seconds} seconds"
+STARGIFT_UPGRADE_UNAVAILABLE,400,A received gift can only be upgraded to a collectible gift if the messageActionStarGift/savedStarGift.can_upgrade flag is set
+STARGIFT_USAGE_LIMITED,400,The gift is sold out
+STARGIFT_USER_USAGE_LIMITED,400,"You've reached the starGift.limited_per_user limit, you can't buy any more gifts of this type"
+STARREF_AWAITING_END,400,The previous referral program was terminated less than 24 hours ago: further changes can be made after the date specified in userFull.starref_program.end_date
+STARREF_EXPIRED,400,The specified referral link is invalid
+STARREF_HASH_REVOKED,400,The specified affiliate link was already revoked
+STARREF_PERMILLE_INVALID,400,The specified commission_permille is invalid: the minimum and maximum values for this parameter are contained in the starref_min_commission_permille and starref_max_commission_permille client configuration parameters
+STARREF_PERMILLE_TOO_LOW,400,The specified commission_permille is too low: the minimum and maximum values for this parameter are contained in the starref_min_commission_permille and starref_max_commission_permille client configuration parameters
+STARS_AMOUNT_INVALID,400,The specified amount in stars is invalid
+STARS_FORM_AMOUNT_MISMATCH,406,"The form amount has changed, please fetch the new form using payments.getPaymentForm and restart the process"
+STARS_INVOICE_INVALID,400,The specified Telegram Star invoice is invalid
+STARS_PAYMENT_REQUIRED,400,"To import this chat invite link, you must first pay for the associated Telegram Star subscription"
+STICKERSET_NOT_MODIFIED,400,The passed stickerset information is equal to the current information
+STORIES_NEVER_CREATED,400,This peer hasn't ever posted any stories
+STORIES_TOO_MUCH,400,"You have hit the maximum active stories limit as specified by the story_expiring_limit_* client configuration parameters: you should buy a Premium subscription, delete an active story, or wait for the oldest story to expire"
+STORY_ID_EMPTY,400,You specified no story IDs
+STORY_ID_INVALID,400,The specified story ID is invalid
+STORY_LIVE_ALREADY_X,400,"This peer already has an active live story, and its ID is equal to {id}"
+STORY_NOT_MODIFIED,400,"The new story information you passed is equal to the previous story information, thus it wasn't modified"
+STORY_PERIOD_INVALID,400,The specified story period is invalid for this account
+STORY_SEND_FLOOD_MONTHLY_X,400,You've hit the monthly story limit as specified by the stories_sent_monthly_limit_* client configuration parameters: wait {seconds} seconds before posting a new story
+STORY_SEND_FLOOD_WEEKLY_X,400,You've hit the weekly story limit as specified by the stories_sent_weekly_limit_* client configuration parameters: wait for {seconds} seconds before posting a new story
+SUBSCRIPTION_EXPORT_MISSING,400,"You cannot send a bot subscription invoice directly, you may only create invoice links using payments.exportInvoice"
+SUBSCRIPTION_ID_INVALID,400,The specified subscription_id is invalid
+SUBSCRIPTION_PERIOD_INVALID,400,The specified subscription_pricing.period is invalid
+SUGGESTED_POST_AMOUNT_INVALID,400,The specified price for the suggested post is invalid
+SUGGESTED_POST_PEER_INVALID,400,You cannot send suggested posts to non-monoforum peers
+SWITCH_WEBVIEW_URL_INVALID,400,The URL specified in switch_webview.url is invalid!
+TASK_ALREADY_EXISTS,400,An email reset was already requested
+TERMS_URL_INVALID,400,The specified invoice.terms_url is invalid
+TEXTDRAFT_PEER_INVALID,400,sendMessageTextDraftAction can only be used in private 1-on-1 chats
+THEME_PARAMS_INVALID,400,The specified theme_params field is invalid
+THEME_SLUG_INVALID,400,The specified theme slug is invalid
+TIMEZONE_INVALID,400,The specified timezone does not exist
+TODO_ITEMS_EMPTY,400,"A checklist was specified, but no checklist items were passed"
+TODO_ITEMS_TOO_MUCH,400,You specified too many todo list items
+TODO_ITEM_DUPLICATE,400,Duplicate checklist items detected
+TODO_NOT_MODIFIED,400,"No todo items were specified, so no changes were made to the todo list"
+TOKEN_EMPTY,400,The specified token is empty
+TOKEN_TYPE_INVALID,400,The specified token type is invalid
+TOPICS_EMPTY,400,You specified no topic IDs
+TOPIC_CLOSED,400 406,"This topic was closed, you can't send messages to it anymore"
+TOPIC_CLOSE_SEPARATELY,400,The close flag cannot be provided together with any of the other flags
+TOPIC_HIDE_SEPARATELY,400,The hide flag cannot be provided together with any of the other flags
+TOPIC_ID_INVALID,400,The specified topic ID is invalid
+TOPIC_NOT_MODIFIED,400,"The updated topic info is equal to the current topic info, nothing was changed"
+TOPIC_TITLE_EMPTY,400,The specified topic title is empty
+TO_ID_INVALID,400,The specified to_id of the passed inputInvoiceStarGiftResale or inputInvoiceStarGiftTransfer is invalid
+TRANSACTION_ID_INVALID,400,The specified transaction ID is invalid
+TRANSCRIPTION_FAILED,400,Audio transcription failed
+TRANSLATE_REQ_FAILED,500,"Translation failed, please try again later"
+TRANSLATE_REQ_QUOTA_EXCEEDED,400,Translation is currently unavailable due to a temporary server-side lack of resources
+TRANSLATIONS_DISABLED,406,"Translations are unavailable, a detailed and localized description for the error will be emitted via an updateServiceNotification as specified here"
+TRANSLATION_TIMEOUT,500,A timeout occurred while translating the specified text
+UNSUPPORTED,400,"require_payment cannot be set by users, only by monoforums: users must instead use the inputPrivacyKeyNoPaidMessages privacy setting to remove a previously added exemption"
+URL_EXPIRED,400,The specified OAuth request has expired
+USERNAMES_ACTIVE_TOO_MUCH,400,The maximum number of active usernames was reached
+USERNAME_SUFFIX_MISSING,400,The required bot suffix is missing from the passed username
+USER_BOT_TO_BOT_DISABLED,400,Bot-to-bot messaging is disabled because one of the two bots hasn't enabled the Bot to Bot setting in @BotFather
+USER_DISALLOWED_STARGIFTS,403,"The recipient user has configured restrictions on which categories of star gifts they're willing to accept (unique, limited, or unlimited): the sender attempted to get a payment form for a gift that falls into a category the recipient has blocked"
+USER_GIFT_UNAVAILABLE,400,Gifts are not available in the current region (stars_gifts_enabled is equal to false)
+USER_PERMISSION_DENIED,403,The user hasn't granted or has revoked the bot's access to change their emoji status using bots.toggleUserEmojiStatusPermission
+USER_PUBLIC_MISSING,400,Cannot generate a link to stories posted by a peer without a username
+VENUE_ID_INVALID,400,The specified venue ID is invalid
+VIDEO_DURATION_INVALID,400,The duration of the specified video is invalid
+VIDEO_PAUSE_FORBIDDEN,400,You cannot pause the video stream
+VIDEO_STOP_FORBIDDEN,400,You cannot stop the video stream
+WALLPAPER_NOT_FOUND,400,The specified wallpaper could not be found
+WEBAPP_REQ_ID_INVALID,400,The specified webapp_req_id is invalid
+WEBAUTH_TOKEN_EXPIRED,400,The specified auth token has expired
+WEBDOCUMENT_URL_EMPTY,400,The passed web document URL is empty
+WEBPAGE_NOT_FOUND,400,A preview for the specified webpage url could not be generated
+WEBPAGE_URL_INVALID,400,The specified webpage url is invalid
+YOUR_PRIVACY_RESTRICTED,403,"You cannot fetch the read date of this message because you have disallowed other users to do so for your messages; to fix, allow other users to see your exact last online date OR purchase a Telegram Premium subscription"
+MSG_WAIT_TIMEOUT,-503,"Spent too much time waiting for a previous query in the invokeAfterMsg request queue, aborting!"
