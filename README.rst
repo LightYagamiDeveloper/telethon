@@ -1,8 +1,9 @@
 Telethon
 ========
 
-Questa è una copia derivata di Telethon, dall'upstream su Codeberg
-(https://codeberg.org/Lonami/Telethon).
+Telethon è nato da Lonami (upstream su Codeberg); questa copia è mantenuta
+su GitHub da LightYagamiDeveloper. Il progetto resta distribuito con la
+licenza MIT originale e i copyright degli autori originali.
 
 .. epigraph::
 
