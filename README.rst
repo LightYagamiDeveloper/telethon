@@ -1,5 +1,9 @@
 Telethon
 ========
+
+Questa è una copia derivata di Telethon, dall'upstream su Codeberg
+(https://codeberg.org/Lonami/Telethon).
+
 .. epigraph::
 
   ⭐️ Thanks **everyone** who has starred the project, it means a lot!
