@@ -8,6 +8,7 @@ import inspect
 import logging
 import functools
 import sys
+import threading
 from pathlib import Path
 from hashlib import sha1
 
@@ -424,13 +425,21 @@ class _FileStream(io.IOBase):
 
 # endregion
 
+_thread_loop = threading.local()
+
+
 def get_running_loop():
     try:
         return asyncio.get_running_loop()
     except RuntimeError:
-        try:
-            return asyncio.get_event_loop()
-        except RuntimeError:
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            return loop
+        pass
+
+    # No loop is running in this thread: reuse the one already created for
+    # it, or create and register one explicitly. asyncio.get_event_loop()
+    # used to do this implicitly, but that behaviour is deprecated.
+    loop = getattr(_thread_loop, 'loop', None)
+    if loop is None or loop.is_closed():
+        loop = asyncio.new_event_loop()
+        _thread_loop.loop = loop
+    asyncio.set_event_loop(loop)
+    return loop
