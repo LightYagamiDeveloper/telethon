@@ -428,7 +428,7 @@ class _FileStream(io.IOBase):
 _thread_loop = threading.local()
 
 
-def get_running_loop():
+def get_running_loop() -> asyncio.AbstractEventLoop:
     try:
         return asyncio.get_running_loop()
     except RuntimeError:

@@ -149,8 +149,8 @@ class TLObject:
         elif isinstance(dt, float):
             dt = int(dt)
         elif isinstance(dt, timedelta):
-            # Timezones are tricky. datetime.utcnow() + ... timestamp() works
-            dt = _datetime_to_timestamp(datetime.utcnow() + dt)
+            # Timezones are tricky. datetime.now(timezone.utc) + ... timestamp() works
+            dt = _datetime_to_timestamp(datetime.now(timezone.utc) + dt)
 
         if isinstance(dt, int):
             return struct.pack('<i', dt)

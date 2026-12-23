@@ -280,7 +280,7 @@ class MTProtoSender:
             await self._disconnect(error=e)
             raise e
 
-        loop = helpers.get_running_loop()
+        loop = asyncio.get_running_loop()
         self._log.debug('Starting send loop')
         self._send_loop_handle = loop.create_task(self._send_loop())
 
@@ -423,7 +423,7 @@ class MTProtoSender:
                 self._pending_state.clear()
 
                 if self._auto_reconnect_callback:
-                    helpers.get_running_loop().create_task(self._auto_reconnect_callback())
+                    asyncio.get_running_loop().create_task(self._auto_reconnect_callback())
 
                 break
         else:
