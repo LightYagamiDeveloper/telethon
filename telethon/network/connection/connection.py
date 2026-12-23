@@ -1,7 +1,6 @@
 import abc
 import asyncio
 import socket
-import sys
 
 try:
     import ssl as ssl_mod
@@ -161,7 +160,7 @@ class Connection(abc.ABC):
 
                 # Actual TCP connection is performed here.
                 await asyncio.wait_for(
-                    helpers.get_running_loop().sock_connect(sock=sock, address=address),
+                    asyncio.get_running_loop().sock_connect(sock=sock, address=address),
                     timeout=timeout
                 )
 
@@ -196,7 +195,7 @@ class Connection(abc.ABC):
 
             # Actual TCP connection and negotiation performed here.
             await asyncio.wait_for(
-                helpers.get_running_loop().sock_connect(sock=sock, address=address),
+                asyncio.get_running_loop().sock_connect(sock=sock, address=address),
                 timeout=timeout
             )
 
@@ -250,7 +249,7 @@ class Connection(abc.ABC):
         await self._connect(timeout=timeout, ssl=ssl)
         self._connected = True
 
-        loop = helpers.get_running_loop()
+        loop = asyncio.get_running_loop()
         self._send_task = loop.create_task(self._send_loop())
         self._recv_task = loop.create_task(self._recv_loop())
 
@@ -272,20 +271,19 @@ class Connection(abc.ABC):
 
         if self._writer:
             self._writer.close()
-            if sys.version_info >= (3, 7):
-                try:
-                    await asyncio.wait_for(self._writer.wait_closed(), timeout=10)
-                except asyncio.TimeoutError:
-                    # See issue #3917. For some users, this line was hanging indefinitely.
-                    # The hard timeout is not ideal (connection won't be properly closed),
-                    # but the code will at least be able to procceed.
-                    self._log.warning('Graceful disconnection timed out, forcibly ignoring cleanup')
-                except Exception as e:
-                    # Disconnecting should never raise. Seen:
-                    # * OSError: No route to host and
-                    # * OSError: [Errno 32] Broken pipe
-                    # * ConnectionResetError
-                    self._log.info('%s during disconnect: %s', type(e), e)
+            try:
+                await asyncio.wait_for(self._writer.wait_closed(), timeout=10)
+            except asyncio.TimeoutError:
+                # See issue #3917. For some users, this line was hanging indefinitely.
+                # The hard timeout is not ideal (connection won't be properly closed),
+                # but the code will at least be able to procceed.
+                self._log.warning('Graceful disconnection timed out, forcibly ignoring cleanup')
+            except Exception as e:
+                # Disconnecting should never raise. Seen:
+                # * OSError: No route to host and
+                # * OSError: [Errno 32] Broken pipe
+                # * ConnectionResetError
+                self._log.info('%s during disconnect: %s', type(e), e)
 
     def send(self, data):
         """
