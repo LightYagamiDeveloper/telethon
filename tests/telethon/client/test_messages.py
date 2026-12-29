@@ -74,11 +74,15 @@ class TestMessageMethods:
             )
             mock_obj.assert_called_once_with(
                 entity, media_file, caption=message.message,
-                formatting_entities=formatting_entities or message.entities,
-                reply_to=None, silent=None, attributes=None, parse_mode=(),
+                reply_to=None, attributes=None, parse_mode=(),
                 force_document=False, thumb=None, buttons=None,
-                clear_draft=False, schedule=None, supports_streaming=False,
+                clear_draft=False, noforwards=False, invert_media=False,
+                allow_paid_floodskip=False, silent=None,
+                schedule_repeat_period=None, schedule=None, supports_streaming=False,
+                formatting_entities=formatting_entities or message.entities,
                 comment_to=None, background=None, nosound_video=None,
-                send_as=None, message_effect_id=None,
+                send_as=None, message_effect_id=None, allow_paid_stars=None,
+                suggested_post=None, update_stickersets_order=False,
+                quick_reply_shortcut=None,
             )
             assert result == expected_result
