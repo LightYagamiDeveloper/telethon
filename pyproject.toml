@@ -45,6 +45,9 @@ dev = [
     "sphinx-rtd-theme",
 ]
 
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+
 [project.urls]
 Homepage = "https://telethon.dev"
 Source = "https://codeberg.org/Lonami/Telethon"
