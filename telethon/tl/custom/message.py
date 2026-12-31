@@ -194,6 +194,7 @@ class Message(ChatGetter, SenderGetter, TLObject):
         video_processing_pending: Optional[bool] = None,
         paid_suggested_post_stars: Optional[bool] = None,
         paid_suggested_post_ton: Optional[bool] = None,
+        transcribed: Optional[bool] = None,
         from_id: Optional[types.TypePeer] = None,
         from_boosts_applied: Optional[int] = None,
         from_rank: Optional[str] = None,
@@ -203,6 +204,7 @@ class Message(ChatGetter, SenderGetter, TLObject):
         via_business_bot_id: Optional[int] = None,
         guestchat_via_from: Optional[types.TypePeer] = None,
         reply_to: Optional[types.TypeMessageReplyHeader] = None,
+        transcription_timestamps: Optional[List['types.TypeTranscriptionTimestamp']] = None,
         media: Optional[types.TypeMessageMedia] = None,
         reply_markup: Optional[types.TypeReplyMarkup] = None,
         entities: Optional[List[types.TypeMessageEntity]] = None,
@@ -248,6 +250,7 @@ class Message(ChatGetter, SenderGetter, TLObject):
         self.video_processing_pending = video_processing_pending
         self.paid_suggested_post_stars = paid_suggested_post_stars
         self.paid_suggested_post_ton = paid_suggested_post_ton
+        self.transcribed = transcribed
         self.from_id = from_id
         self.from_boosts_applied = from_boosts_applied
         self.from_rank = from_rank
@@ -257,6 +260,7 @@ class Message(ChatGetter, SenderGetter, TLObject):
         self.via_business_bot_id = via_business_bot_id
         self.guestchat_via_from = guestchat_via_from
         self.reply_to = reply_to
+        self.transcription_timestamps = transcription_timestamps
         self.media = None if isinstance(media, types.MessageMediaEmpty) else media
         self.reply_markup = reply_markup
         self.entities = entities

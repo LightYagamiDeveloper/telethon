@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Full-featured Telegram client library for Python 3"
 readme = "README.rst"
 license = "MIT"
-requires-python = ">=3.8"
+requires-python = ">=3.15"
 authors = [
     { name = "Lonami Exo", email = "totufals@hotmail.com" },
 ]
@@ -25,13 +25,6 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
     "Topic :: Communications :: Chat",
 ]
@@ -51,6 +44,9 @@ dev = [
     "sphinx",
     "sphinx-rtd-theme",
 ]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
 
 [project.urls]
 Homepage = "https://telethon.dev"

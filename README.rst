@@ -80,6 +80,19 @@ in-depth explanation, with examples, troubleshooting issues, and more
 useful information.
 
 
+Development
+-----------
+
+To run the test suite locally, install the development dependencies and
+generate the TL bindings (the generated files are not tracked in the repo)
+before running pytest:
+
+.. code-block:: sh
+
+    pip install -e ".[dev]"
+    python gentl.py
+    python -m pytest -q
+
 Contributing
 ------------
 
